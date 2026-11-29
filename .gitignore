@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+data/
+*.sqlite
+*.db
+figures/*.png
+.chainlit/
+.env
+.ipynb_checkpoints/
+.DS_Store

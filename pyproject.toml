@@ -1,0 +1,42 @@
+[project]
+name = "m5-llm-querying-insights"
+version = "0.1.0"
+description = "M5: Leveraging LLMs for Text-to-SQL and Python Insights Generation over Stock Prices & Fundamentals"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "chainlit>=2.0",
+    "langchain-core>=0.3",
+    "langchain-experimental>=0.3",
+    "langchain-groq>=0.2",
+    "langchain-openai>=0.2",
+    "matplotlib>=3.8,<3.11",
+    "numpy>=1.26,<2.2",
+    "pandas>=2.2,<2.4",
+    "pyyaml>=6.0.1",
+    "yfinance>=0.2.50",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/m5_insights"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

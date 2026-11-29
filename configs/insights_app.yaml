@@ -1,0 +1,7 @@
+provider: groq
+groq_model: llama-3.1-8b-instant
+openai_model: gpt-4o-mini
+temperature: 0.0
+data_dir: data
+db_path: stock_db.sqlite
+figures_dir: figures

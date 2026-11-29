@@ -15,6 +15,66 @@ background-image:linear-gradient(to right,var(--accent) 1px,transparent 1px),lin
 header b{padding-right:12px}header button{flex:none;min-height:44px}.calc label{font-size:.94rem}
 @media(max-width:600px){.calc{align-items:flex-start}.flow span{padding:5px 8px}.viz{margin-inline:0}header b{line-height:1.25}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style id="liquid-glass-override">
+:root,html[data-theme=night]{
+  color-scheme:dark;
+  --bg:#07080b;
+  --panel:rgba(14,16,22,.64);
+  --ink:#f3efe4;
+  --muted:#a3a3ae;
+  --line:rgba(255,255,255,.11);
+  --accent:#d9ae4f;
+  --soft:rgba(217,174,79,.12);
+}
+html[data-theme=paper]{
+  color-scheme:light;
+  --bg:#f4f0e6;
+  --panel:rgba(251,248,241,.82);
+  --ink:#1c2b2a;
+  --muted:#63736e;
+  --line:rgba(28,43,42,.12);
+  --accent:#9a6f1a;
+  --soft:rgba(154,111,26,.10);
+}
+body{
+  font-family:"Google Sans Flex","Google Sans",system-ui,-apple-system,sans-serif !important;
+  background:var(--bg);
+}
+.lg-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 75% 15%,rgba(217,174,79,.13),transparent 70%),
+             radial-gradient(50% 50% at 15% 85%,rgba(255,154,90,.09),transparent 70%);
+}
+header{
+  background:rgba(7,8,11,.68) !important;
+  backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+}
+html[data-theme=paper] header{background:rgba(244,240,230,.78) !important;}
+main{position:relative;z-index:1;}
+section,aside{
+  background:var(--panel) !important;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 16px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  border-radius:18px !important;
+}
+html[data-theme=paper] section,html[data-theme=paper] aside{
+  box-shadow:0 10px 30px rgba(28,43,42,.08),inset 0 1px 0 rgba(255,255,255,.6);
+}
+section:hover{border-color:rgba(217,174,79,.45) !important;}
+nav a,button{
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+nav a:hover,button:hover{border-color:var(--accent) !important;}
+code,pre,.eyebrow{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace !important;}
+.eyebrow{letter-spacing:.12em !important;text-transform:uppercase;color:var(--accent) !important;}
+</style>
 </head><body><header><b>M05 · Agent Fundamentals <span style="color:var(--accent)">/ Practical Reference</span></b>
 <button id="theme" type="button" aria-pressed="false">Night theme</button></header>
 <main><div class="eyebrow">MODULE 05 · QUICK REFERENCE</div>
@@ -102,7 +162,7 @@ function setTheme(value) {
   root.dataset.theme = value;
   theme.setAttribute("aria-pressed", String(value === "night"));
 }
-setTheme(saved(prefix + "theme") === "night" ? "night" : "paper");
+setTheme(saved(prefix + "theme") !== "paper" ? "night" : "paper");
 theme.onclick = () => {
   const value = root.dataset.theme === "night" ? "paper" : "night";
   setTheme(value);
